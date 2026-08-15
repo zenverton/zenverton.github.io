@@ -358,12 +358,14 @@
                     calendar.push(row);
                 }
                 while(today.getMonth() == dateWriter.getMonth()){
-                    let week = (dateWriter.getDate() - dateWriter.getDay()+12)/7;                    
+                    let week = (dateWriter.getDate() - dateWriter.getDay()+12)/7;
+                    week = Math.floor(week);
                     calendar[week][dateWriter.getDay()] = dateWriter.getDate();
                     dateWriter.setDate(dateWriter.getDate()+1);
                 }
                 dateWriter.setDate(dateWriter.getDate()-1);
                 let week = (dateWriter.getDate() - dateWriter.getDay()+12)/7;
+                week = Math.floor(week);
                 if(week < 6){
                     calendar.pop();
                 }
