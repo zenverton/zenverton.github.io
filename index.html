@@ -17,6 +17,8 @@
                 align-items: center;
                 flex-direction: column;
                 user-select: none;
+                min-height: 100vh;
+                font-family: sans-serif;
             }
             .main-menu{
                 width : min(166vh,93.375vw);
@@ -33,7 +35,7 @@
                 font-size: min(2vh, 1.125vw);
                 text-decoration: none;
             }
-            .main-menu a:link, a:visited{
+            .main-menu a:link, .main-menu a:visited{
                 color : rgba(255,255,255,0.2);
                 font-family : sans-serif;
                 font-size: min(2vh, 1.125vw);
@@ -90,14 +92,22 @@
             .needle{
                 background-color: #fff;
                 height : calc(0.175*var(--standardsize));
-                width : calc(0.03*var(--standardsize));
-                border-radius: calc(0.015*var(--standardsize));
+                width : calc(0.02*var(--standardsize));
+                border-radius: calc(0.01*var(--standardsize));
                 position : absolute;
-                left : calc(0.285*var(--standardsize));
+                left : calc(0.29*var(--standardsize));
                 top : calc(0.14*var(--standardsize));
             }
             .otherDate{
                 padding : 0 calc(0.025*var(--standardsize));
+            }
+            .phone-logo button{
+                background: none;
+                border: none;
+                color : white;
+            }
+            .phone-menu{
+                display : none;
             }
             #news{
                 grid-row:1/2;
@@ -139,12 +149,12 @@
                 align-items : center;
             }
             #hour{
-                transform-origin : calc(0.015*var(--standardsize)) calc(0.16*var(--standardsize));
+                transform-origin : calc(0.01*var(--standardsize)) calc(0.165*var(--standardsize));
             }
             #minute{
                 height : calc(0.25*var(--standardsize));
                 top : calc(0.065*var(--standardsize));
-                transform-origin : calc(0.015*var(--standardsize)) calc(0.235*var(--standardsize));
+                transform-origin : calc(0.01*var(--standardsize)) calc(0.24*var(--standardsize));
             }
             #calendar-table{
                 color:#fff;
@@ -174,15 +184,40 @@
             @media (max-aspect-ratio : 1/1) {             
                 .main-menu{
                     display : none;
+                    position : fixed;
+                    z-index : 10;
+                    min-height : 90vh;
+                    min-width : 100vw;
+                    margin : 0;
+                    top : 10vh;
+                    left : 0;
+                    right : 0;
+                    bottom : 0;
+                    background-color: rgba(0,0,0,0.9);
+                    flex-direction: column;
+                    justify-content: flex-start;
+                    padding-top : 4vh;
+                }
+                .main-menu.is-open{
+                    display : flex;
+                }
+                .main-menu:hover a:link,.main-menu:hover a:visited{
+                    color : rgb(255,255,255);
+                    font-family : sans-serif;
+                    font-size: 4vh;
+                    text-decoration: none;
+                }
+                .main-menu a:link, .main-menu a:visited{
+                    color : rgb(255,255,255);
+                    font-family : sans-serif;
+                    font-size: 4vh;
+                    text-decoration: none;
                 }
                 .main-content{
                     width : 54vh;
                     justify-content: center;
                 }
                 .logo{
-                    display : none;
-                }
-                .main-menu{
                     display : none;
                 }
                 .phone-logo{
@@ -205,9 +240,6 @@
                     justify-content: space-between;
                     align-items: center;
                     flex-direction: column;
-                }
-                .main-menu{
-                    display : none;
                 }
                 .main-content{
                     width : 87vw;
@@ -258,11 +290,11 @@
         </style>
     </head>
     <body>
+        <div class = "phone-logo">
+            <div><p>Zenverton</p></div>
+            <button id = "mobile-menu-button"><p>=</p></button>
+        </div>
         <nav>
-            <div class = "phone-logo">
-                <div><p>Zenverton</p></div>
-                <div id = "mobile-menu-button"><p>=</p></div>
-            </div>
             <ul class = "main-menu">
                 <li> <a href="index.html">Main</a> </li>
                 <li> <a href="construction.html">about</a> </li>
@@ -270,7 +302,7 @@
                 <li> <a href="construction.html">contact</a> </li>
             </ul>
         </nav>
-        <div class = "main-content">
+        <main class = "main-content">
             <div class = "logo">
                 <h1>Zenverton</h1>
                 <h2>Precision across Every Experience</h2>
@@ -300,7 +332,7 @@
                 </div>
             </div>
 
-        </div>
+        </main>
         <script>
             function setClock(){
                 const today = new Date();
@@ -359,9 +391,14 @@
                 document.getElementById("calendar").appendChild(table);
 
             }
+            function setMenu(){
+                document.getElementsByClassName("main-menu")[0].classList.toggle("is-open");
+            }
             setClock();
             setCalendar();
             setInterval(setClock,1000);
+            document.getElementById("mobile-menu-button").addEventListener("click",setMenu);
+
         </script>
     </body>
 </html>
