@@ -68,6 +68,7 @@
                 gap : 2vh;
                 grid-template-columns: repeat(2,1fr);
                 grid-template-rows: repeat(4,1fr);
+                --standardsize : 26vh;
             }
             .widget{
                 background-color: rgba(255,255,255,0.1);
@@ -75,7 +76,7 @@
                 backdrop-filter: blur(5px);
                 border-radius : 1vh;
                 box-shadow: 5px 5px 5px rgba(0,0,0,0.1);
-                padding: 1vh 1.25vh;
+                padding: calc(0.04*var(--standardsize)) calc(0.06*var(--standardsize));
             }
             .widget h3{
                 color : white;
@@ -85,6 +86,18 @@
             }
             .phone-logo{
                 display : none;
+            }
+            .needle{
+                background-color: #fff;
+                height : calc(0.175*var(--standardsize));
+                width : calc(0.03*var(--standardsize));
+                border-radius: calc(0.015*var(--standardsize));
+                position : absolute;
+                left : calc(0.285*var(--standardsize));
+                top : calc(0.14*var(--standardsize));
+            }
+            .otherDate{
+                padding : 0 calc(0.025*var(--standardsize));
             }
             #news{
                 grid-row:1/2;
@@ -97,6 +110,10 @@
             #time{
                 grid-row:2/3;
                 grid-column: -1/-3;
+                display : flex;
+                justify-content: center;
+                align-items: center;
+                gap : calc(0.15*var(--standardsize));
             }
             #in-progress{
                 grid-row:3/5;
@@ -106,6 +123,39 @@
             #completed{
                 grid-row:3/5;
                 grid-column: -1/-2;
+            }
+            #clock{
+                height : calc(var(--standardsize)*0.6);
+                width : calc(var(--standardsize)*0.6);
+                border-radius: calc(var(--standardsize)*0.32);
+                border : calc(var(--standardsize)*0.02) solid #fff;
+                position:relative
+            }
+            #calendar{
+                height : calc(var(--standardsize)*0.6);
+                width : calc(var(--standardsize)*1);
+                display : flex;
+                justify-content: center;
+                align-items : center;
+            }
+            #hour{
+                transform-origin : calc(0.015*var(--standardsize)) calc(0.16*var(--standardsize));
+            }
+            #minute{
+                height : calc(0.25*var(--standardsize));
+                top : calc(0.065*var(--standardsize));
+                transform-origin : calc(0.015*var(--standardsize)) calc(0.235*var(--standardsize));
+            }
+            #calendar-table{
+                color:#fff;
+                font-size : calc(0.06*var(--standardsize));
+                text-align : center;
+                border-collapse : collapse;
+            }
+            #todayBox{
+                border-radius : calc(var(--standardsize)*0.02);
+                background-color: #777;
+                color : #fff;
             }
             @media(max-aspect-ratio : 14/9) {             
                 .main-menu{
@@ -169,10 +219,11 @@
                     width : 87vw;
                     height: 135vw;
                     gap : 3vw;
+                    --standardsize : 42vw;
                 }
                 .widget{
                     border-radius : 3vw;
-                    padding: 2vw 3vw
+                    padding: calc(var(--standardsize)*0.05) calc(var(--standardsize)*0.075)
                 }
                 .widget h3{
                     font-size : 3vw;
@@ -228,7 +279,17 @@
                 <div class = "widget" id = "news">
                 </div>
                 <div class = "widget" id = "time">
+                    <div id = "clock">
+                        <div class = "needle" id = "hour">
+                            
+                        </div>
+                        <div class = "needle" id = "minute">
 
+                        </div>
+                    </div>
+                    <div id = "calendar">
+
+                    </div>
                 </div>
                 
                 <div class = "widget" id ="in-progress">
@@ -240,5 +301,67 @@
             </div>
 
         </div>
+        <script>
+            function setClock(){
+                const today = new Date();
+                let hour12 = today.getHours();
+                let minute = today.getMinutes();
+                if(hour12 >= 12){
+                    hour12 -=12;
+                }
+                document.getElementById("hour").style.transform = "rotate("+(hour12*30+ minute*30/60)+"deg)";            
+                document.getElementById("minute").style.transform = "rotate("+minute*6+"deg)";
+            }
+            function setCalendar(){
+                const today = new Date();
+                const dateWriter = new Date();
+                dateWriter.setDate(1);
+                let calendar = [];
+                calendar.push(["S","M","T","W","T","F","S"]);
+                for(let i=0; i<6; i++){
+                    let row = [];
+                    for(let j=0; j<7; j++){
+                        row.push("");
+                    }
+                    calendar.push(row);
+                }
+                while(today.getMonth() == dateWriter.getMonth()){
+                    let week = (dateWriter.getDate() - dateWriter.getDay()+12)/7;                    
+                    calendar[week][dateWriter.getDay()] = dateWriter.getDate();
+                    dateWriter.setDate(dateWriter.getDate()+1);
+                }
+                dateWriter.setDate(dateWriter.getDate()-1);
+                let week = (dateWriter.getDate() - dateWriter.getDay()+12)/7;
+                if(week < 6){
+                    calendar.pop();
+                }
+                const table = document.createElement("table");
+                for(let i=0; i<calendar.length; i++){
+                    const tr = document.createElement("tr");
+                    for(let j=0; j<7; j++){
+                        
+                        const td = document.createElement("td");
+                        if(today.getDate() == calendar[i][j]){
+                            const todayBox = document.createElement("div");
+                            todayBox.innerText = calendar[i][j];
+                            todayBox.setAttribute("id","todayBox");
+                            td.appendChild(todayBox);
+                        }
+                        else{
+                            td.innerText = calendar[i][j];
+                            td.setAttribute("class","otherDate");
+                        }
+                        tr.appendChild(td);
+                    }
+                    table.appendChild(tr);
+                }
+                table.setAttribute("id","calendar-table");
+                document.getElementById("calendar").appendChild(table);
+
+            }
+            setClock();
+            setCalendar();
+            setInterval(setClock,1000);
+        </script>
     </body>
 </html>
