@@ -9,7 +9,7 @@
                 padding:0;
             }
             body{
-                background : linear-gradient(206deg,rgb(86,193,255),rgb(255,47,146));
+                background : linear-gradient(206deg,#09203d,#547794);
                 background-repeat: no-repeat;
                 background-size : cover;
                 display : flex;
@@ -101,10 +101,15 @@
             .otherDate{
                 padding : 0 calc(0.025*var(--standardsize));
             }
+            .phone-logo a{
+                color : white;
+                text-decoration: none;
+            }
             .phone-logo button{
                 background: none;
                 border: none;
                 color : white;
+                font-size : 3.5vh;
             }
             .phone-menu{
                 display : none;
@@ -228,13 +233,12 @@
                     width : 54vh;
                     height: 10vh;
                 }
-                .phone-logo p{
-                    font-size : 3vh;
+                .phone-logo a{
+                    font-size : 3.5vh;
                 }
             }
             @media(max-aspect-ratio : 7/10){
                 body{
-                    width : 100vw;
                     min-height : 100vh;
                     display : flex;
                     justify-content: space-between;
@@ -265,7 +269,7 @@
                     width : 87vw;
                     height: 20vw;
                 }
-                .phone-logo p{
+                .phone-logo a{
                     font-size : 5vw;
                 }
             }
@@ -291,7 +295,7 @@
     </head>
     <body>
         <div class = "phone-logo">
-            <div><p>Zenverton</p></div>
+            <div><a href = "index.html">Zenverton</a></div>
             <button id = "mobile-menu-button"><p>=</p></button>
         </div>
         <nav>
